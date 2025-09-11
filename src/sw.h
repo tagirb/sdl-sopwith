@@ -105,7 +105,8 @@ typedef enum {
 	PLAYMODE_SINGLE,
 	PLAYMODE_COMPUTER,
 	PLAYMODE_ASYNCH,
-	PLAYMODE_NOVICE
+	PLAYMODE_NOVICE,
+	PLAYMODE_COMPUTER_GOD,
 } playmode_t;
 
 #define MAXROUNDS       200             /* Maximum number of rounds of shot */

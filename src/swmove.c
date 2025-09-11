@@ -221,7 +221,7 @@ bool moveplyr(OBJECTS *ob)
 	if (ob->ob_state == CRASHED && ob->ob_hitcount <= 0) {
 
 		// sdh: infinite lives in multiplayer mode
-		if (playmode != PLAYMODE_ASYNCH) {
+		if (playmode != PLAYMODE_ASYNCH && playmode != PLAYMODE_COMPUTER_GOD) {
 			++ob->ob_crashcnt;
 		}
 

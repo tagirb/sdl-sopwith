@@ -58,6 +58,7 @@ PACKAGE_STRING "\n"
 "        -n : novice single player\n"
 "        -s : single player\n"
 "        -c : single player against computer\n"
+"        -G : computer god mode\n"
 "       -g# : start at level #\n"
 "\n"
 "        -e : turn off big explosions\n"
@@ -418,7 +419,7 @@ void initshot(OBJECTS *obo, OBJECTS * targ)
 		return;
 	}
 
-	if (playmode != PLAYMODE_NOVICE) {
+	if (playmode != PLAYMODE_NOVICE && playmode != PLAYMODE_COMPUTER_GOD) {
 		--obo->ob_rounds;
 	}
 
@@ -484,7 +485,7 @@ void initbomb(OBJECTS *obo)
 		return;
 	}
 
-	if (playmode != PLAYMODE_NOVICE) {
+	if (playmode != PLAYMODE_NOVICE && playmode != PLAYMODE_COMPUTER_GOD) {
 		--obo->ob_bombs;
 	}
 
@@ -530,7 +531,7 @@ void initmiss(OBJECTS *obo)
 		return;
 	}
 
-	if (playmode != PLAYMODE_NOVICE) {
+	if (playmode != PLAYMODE_NOVICE && playmode != PLAYMODE_COMPUTER_GOD) {
 		--obo->ob_missiles;
 	}
 
@@ -576,7 +577,7 @@ void initburst(OBJECTS *obo)
 
 	ob->ob_bsdelay = 5;
 
-	if (playmode != PLAYMODE_NOVICE) {
+	if (playmode != PLAYMODE_NOVICE && playmode != PLAYMODE_COMPUTER_GOD) {
 		--obo->ob_bursts;
 	}
 
@@ -1171,6 +1172,7 @@ void swinit(int argc, char *argv[])
 	bool s = false;
 	bool c = false;
 	bool a = false;
+	bool G = false;
 	bool k = false;
 	int modeset = 0, keyset;
 	int i;
@@ -1196,6 +1198,8 @@ void swinit(int argc, char *argv[])
 			s = true;
 		} else if (!strcasecmp(argv[i], "-c")) {
 			c = true;
+		} else if (!strcasecmp(argv[i], "-g")) {
+			G = true;
 		} else if (!strcasecmp(argv[i], "-f")) {
 			vid_fullscreen = 1;
 		} else if (!strncasecmp(argv[i], "-g", 2)) {
@@ -1233,7 +1237,7 @@ void swinit(int argc, char *argv[])
 		}
 	}
 
-	modeset = n | s | c | a;
+	modeset = n | s | c | a | G;
 	keyset = k;
 
 	soundflg = !soundflg;
@@ -1261,6 +1265,7 @@ void swinit(int argc, char *argv[])
 		s ? PLAYMODE_SINGLE :
 		c ? PLAYMODE_COMPUTER :
 		a ? PLAYMODE_ASYNCH :
+		G ? PLAYMODE_COMPUTER_GOD :
 		PLAYMODE_UNSET;
 }
 

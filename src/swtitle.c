@@ -231,6 +231,13 @@ static enum menu_action StartVsComputer(const struct menuitem *item)
 	return MENU_ACTION_RETURN;
 }
 
+static enum menu_action StartVsComputerGod(const struct menuitem *item)
+{
+	playmode = PLAYMODE_COMPUTER_GOD;
+	return MENU_ACTION_RETURN;
+}
+
+
 #ifdef __EMSCRIPTEN__
 static enum menu_action OpenManual(const struct menuitem *item)
 {
@@ -256,6 +263,7 @@ static enum menu_action QuitGame(const struct menuitem *item)
 static const struct menuitem main_menu_items[] = {
 	{'S', "single player", SubMenu, &single_player_menu},
 	{'C', "single player versus computer", StartVsComputer},
+	{'G', "single vs computer (God Mode)", StartVsComputerGod},
 #ifdef TCPIP
 	{'N', "network game", SubMenu, &netgame_menu},
 #endif
