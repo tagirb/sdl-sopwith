@@ -58,6 +58,7 @@ PACKAGE_STRING "\n"
 "        -n : novice single player\n"
 "        -s : single player\n"
 "        -c : single player against computer\n"
+"        -I : invincible mode\n"
 "       -g# : start at level #\n"
 "\n"
 "        -e : turn off big explosions\n"
@@ -418,11 +419,11 @@ void initshot(OBJECTS *obo, OBJECTS * targ)
 		return;
 	}
 
-	if (playmode != PLAYMODE_NOVICE) {
+	if (playmode != PLAYMODE_NOVICE && playmode != PLAYMODE_INVINCIBLE) {
 		--obo->ob_rounds;
 	}
 
-	bspeed = BULSPEED + gamenum;
+	bspeed = BULSPEED + (gamenum + 1) / 2;
 
 	if (targ) {
 		x = targ->ob_x + (targ->ob_dx << 2);
@@ -484,7 +485,7 @@ void initbomb(OBJECTS *obo)
 		return;
 	}
 
-	if (playmode != PLAYMODE_NOVICE) {
+	if (playmode != PLAYMODE_NOVICE && playmode != PLAYMODE_INVINCIBLE) {
 		--obo->ob_bombs;
 	}
 
@@ -530,7 +531,7 @@ void initmiss(OBJECTS *obo)
 		return;
 	}
 
-	if (playmode != PLAYMODE_NOVICE) {
+	if (playmode != PLAYMODE_NOVICE && playmode != PLAYMODE_INVINCIBLE) {
 		--obo->ob_missiles;
 	}
 
@@ -576,7 +577,7 @@ void initburst(OBJECTS *obo)
 
 	ob->ob_bsdelay = 5;
 
-	if (playmode != PLAYMODE_NOVICE) {
+	if (playmode != PLAYMODE_NOVICE && playmode != PLAYMODE_INVINCIBLE) {
 		--obo->ob_bursts;
 	}
 
@@ -995,12 +996,12 @@ static void inittargets(void)
 
 static void initgdep(void)
 {
-	gmaxspeed = MAX_SPEED + gamenum;
-	gminspeed = MIN_SPEED + gamenum;
+	gmaxspeed = MAX_SPEED + (gamenum + 1) / 2;
+	gminspeed = MIN_SPEED + (gamenum + 1) / 2;
 
 	targrnge = 150;
 	if (gamenum < 6) {
-		targrnge -= 15 * (6 - gamenum);
+		targrnge -= 15 * (6 - (gamenum + 1) / 2);
 	}
 	targrnge *= targrnge;
 }
@@ -1139,7 +1140,7 @@ void swrestart(void)
 
 			swdisp();
 			Vid_Update();
-			
+
 			time = Timer_GetMS();
 			while (Timer_GetMS() < time + 200);
 		}
@@ -1171,6 +1172,7 @@ void swinit(int argc, char *argv[])
 	bool s = false;
 	bool c = false;
 	bool a = false;
+	bool G = false;
 	bool k = false;
 	int modeset = 0, keyset;
 	int i;
@@ -1196,6 +1198,8 @@ void swinit(int argc, char *argv[])
 			s = true;
 		} else if (!strcasecmp(argv[i], "-c")) {
 			c = true;
+		} else if (!strcasecmp(argv[i], "-g")) {
+			G = true;
 		} else if (!strcasecmp(argv[i], "-f")) {
 			vid_fullscreen = 1;
 		} else if (!strncasecmp(argv[i], "-g", 2)) {
@@ -1233,7 +1237,7 @@ void swinit(int argc, char *argv[])
 		}
 	}
 
-	modeset = n | s | c | a;
+	modeset = n | s | c | a | G;
 	keyset = k;
 
 	soundflg = !soundflg;
@@ -1254,13 +1258,14 @@ void swinit(int argc, char *argv[])
 	}
 
 	initsndt();
-	
+
 	// set playmode if we can, from command line options
 	playmode =
 		n ? PLAYMODE_NOVICE :
 		s ? PLAYMODE_SINGLE :
 		c ? PLAYMODE_COMPUTER :
 		a ? PLAYMODE_ASYNCH :
+		G ? PLAYMODE_INVINCIBLE :
 		PLAYMODE_UNSET;
 }
 

@@ -33,7 +33,8 @@ bool conf_hudsplats = 0;            // splatted birds etc
 bool conf_wounded = 0;              // enable wounded planes
 bool conf_animals = 1;              // birds and oxen
 bool conf_harrykeys = 0;            // plane rotation relative to screen
-bool conf_medals = 1;
+bool conf_medals = 1;				// award medals
+bool conf_wingman = 0;				// computer planes fly on all map
 bool conf_big_explosions = 1;       // big oil tank explosions
 
 int conf_video_palette = 0;			// Video palette selection (0 is the default CGA color scheme)

@@ -85,9 +85,11 @@ static void nearpln(OBJECTS *ob)
 		}
 
 		if (obt->ob_movef == movecomp) {
-			if (playmode != PLAYMODE_COMPUTER
-			 || in_range(obt->ob_original_ob->territory_l, obx,
-			             obt->ob_original_ob->territory_r)) {
+			if (
+				conf_wingman
+			 || (playmode != PLAYMODE_COMPUTER && playmode != PLAYMODE_INVINCIBLE)
+			 || in_range(obt->ob_original_ob->territory_l, obx,obt->ob_original_ob->territory_r)
+			) {
 				obc = obt->ob_target;
 				if (!obc || abs(obx - obt->ob_x)
 				          < abs(obc->ob_x - obt->ob_x)) {
@@ -205,7 +207,7 @@ bool moveplyr(OBJECTS *ob)
 			swend(NULL, true);
 		}
 	}
-	
+
 	// get move command for this tic
 	multkey = latest_player_commands[ob->ob_plrnum][countmove % MAX_NET_LAG];
 
@@ -220,8 +222,8 @@ bool moveplyr(OBJECTS *ob)
 
 	if (ob->ob_state == CRASHED && ob->ob_hitcount <= 0) {
 
-		// sdh: infinite lives in multiplayer mode
-		if (playmode != PLAYMODE_ASYNCH) {
+		// sdh: infinite lives in multiplayer and in invincible mode
+		if (playmode != PLAYMODE_ASYNCH && playmode != PLAYMODE_INVINCIBLE) {
 			++ob->ob_crashcnt;
 		}
 
@@ -1144,7 +1146,7 @@ bool movebird(OBJECTS * obp)
 		ob->ob_life = BIRDLIFE;
 	} else {
 		--ob->ob_life;
-		
+
 		if (ob->ob_life <= 0) {
 			ob->ob_orient = !ob->ob_orient;
 			ob->ob_life = BIRDLIFE;
