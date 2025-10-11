@@ -423,7 +423,7 @@ void initshot(OBJECTS *obo, OBJECTS * targ)
 		--obo->ob_rounds;
 	}
 
-	bspeed = BULSPEED + gamenum;
+	bspeed = BULSPEED + (gamenum + 1) / 2;
 
 	if (targ) {
 		x = targ->ob_x + (targ->ob_dx << 2);
@@ -996,12 +996,12 @@ static void inittargets(void)
 
 static void initgdep(void)
 {
-	gmaxspeed = MAX_SPEED + gamenum;
-	gminspeed = MIN_SPEED + gamenum;
+	gmaxspeed = MAX_SPEED + (gamenum + 1) / 2;
+	gminspeed = MIN_SPEED + (gamenum + 1) / 2;
 
 	targrnge = 150;
 	if (gamenum < 6) {
-		targrnge -= 15 * (6 - gamenum);
+		targrnge -= 15 * (6 - (gamenum + 1) / 2);
 	}
 	targrnge *= targrnge;
 }
